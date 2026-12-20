@@ -21,7 +21,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 #results{display:flex;flex-direction:column;gap:8px}
 .item{display:flex;gap:12px;align-items:center;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
 .item-main{flex:1;min-width:0}.item-name{font-weight:700;font-size:16px;overflow-wrap:anywhere}
-.item-meta{color:var(--muted);font-size:14px;margin-top:2px;overflow-wrap:anywhere}
+.item-meta{color:#e8c98a;font-size:15px;font-weight:600;margin-top:2px;overflow-wrap:anywhere}
 .qty{display:flex;align-items:center;gap:6px}
 .qty button{width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:18px;cursor:pointer}
 .qty strong{min-width:28px;text-align:center}

@@ -34,7 +34,7 @@ function render() {
   const q = searchInput.value.trim().toLowerCase();
   const cat = categoryFilter.value, place = placeFilter.value;
   const visible = items
-    .filter(i => !q || [i.cosa, i.dove, i.categoria, i.note].join(" ").toLowerCase().includes(q))
+    .filter(i => !q || [i.cosa, i.dove, i.categoria, i.note, i.extra ? Object.values(i.extra).join(" ") : ""].join(" ").toLowerCase().includes(q))
     .filter(i => !cat || i.categoria === cat)
     .filter(i => !place || i.dove === place)
     .sort((a, b) => a.cosa.localeCompare(b.cosa, "it"));
@@ -73,8 +73,13 @@ function itemRow(item) {
   name.className = "item-name"; name.textContent = esc(item.cosa);
   const meta = document.createElement("div");
   meta.className = "item-meta";
-  meta.textContent = [item.dove && "📍 " + item.dove, item.categoria, item.note]
-    .filter(Boolean).join(" · ");
+  const extra = item.extra ? Object.entries(item.extra)
+    .filter(([, v]) => String(v).trim() !== "")
+    .map(([k, v]) => `${k}: ${v}`).join(" · ") : "";
+  meta.textContent = [
+    item.dove ? "📍 Dove: " + item.dove : "📍 Dove: non indicato",
+    item.categoria, item.note, extra
+  ].filter(Boolean).join(" · ");
   main.append(name, meta);
 
   const qty = document.createElement("div");
@@ -156,10 +161,17 @@ function normalizeRow(row) {
   return {
     id: uid(),
     cosa,
-    dove: String(get("dove", "dove sta", "posizione", "posto") ?? "").trim(),
+    dove: String(get("dove", "dove sta", "dove si trova", "dove è", "posizione", "posto",
+      "ubicazione", "collocazione", "luogo", "zona", "scaffale", "ripiano",
+      "cassetto", "magazzino", "location", "where") ?? "").trim(),
     categoria: String(get("categoria", "tipo") ?? "").trim(),
     quantita: Math.max(0, parseInt(get("quantità", "quantita", "qta", "pezzi"), 10) || 0),
     note: String(get("note", "nota") ?? "").trim(),
+    extra: Object.fromEntries(Object.entries(row).filter(([k]) =>
+      !["cosa","oggetto","nome","dove","dove sta","dove si trova","dove è","posizione","posto",
+        "ubicazione","collocazione","luogo","zona","scaffale","ripiano","cassetto","magazzino",
+        "location","where","categoria","tipo","quantità","quantita","qta","pezzi","note","nota"]
+        .includes(k.trim().toLowerCase()))),
   };
 }
 
