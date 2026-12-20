@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#16181d">
+<meta name="description" content="Inventario del garage: cerca, aggiungi e gestisci i tuoi oggetti. Dati salvati solo su questo dispositivo.">
+<title>Cosa, dove in garage</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+<main class="app">
+  <header class="hero">
+    <div class="hero-icon" aria-hidden="true">🔧</div>
+    <div>
+      <h1>Cosa, dove in garage</h1>
+      <p>Trova subito dove hai messo ogni cosa. Dati salvati solo su questo dispositivo.</p>
+    </div>
+  </header>
+
+  <section class="stats" aria-label="Riepilogo">
+    <div class="stat"><strong id="statItems">0</strong><span>oggetti</span></div>
+    <div class="stat"><strong id="statPieces">0</strong><span>pezzi</span></div>
+    <div class="stat"><strong id="statPlaces">0</strong><span>posizioni</span></div>
+  </section>
+
+  <section class="card">
+    <div class="toolbar">
+      <input id="searchInput" type="search" placeholder="🔍 Cerca: trapano, viti, pneumatici…" aria-label="Cerca oggetti">
+      <button class="button primary" id="addButton" type="button">＋ Aggiungi</button>
+    </div>
+    <div class="filters">
+      <select id="categoryFilter" aria-label="Filtra per categoria"><option value="">Tutte le categorie</option></select>
+      <select id="placeFilter" aria-label="Filtra per posizione"><option value="">Tutte le posizioni</option></select>
+    </div>
+    <p class="count" id="resultCount"></p>
+    <div id="results"></div>
+  </section>
+
+  <section class="card">
+    <h2>Importa / Esporta</h2>
+    <p class="hint">Importa il tuo file Excel (.xlsx, primo foglio, colonna “Cosa” obbligatoria), un CSV o un backup JSON. Esporta per fare una copia di sicurezza o spostare l'inventario su un altro dispositivo.</p>
+    <div class="file-actions">
+      <label class="button" for="importInput">📂 Importa file</label>
+      <input type="file" id="importInput" accept=".xlsx,.csv,.json" hidden>
+      <button class="button" id="exportXlsx" type="button">Esporta Excel</button>
+      <button class="button" id="exportCsv" type="button">Esporta CSV</button>
+      <button class="button" id="exportJson" type="button">Backup JSON</button>
+    </div>
+    <p class="hint" id="importStatus" role="status"></p>
+  </section>
+
+  <section class="card instructions">
+    <h2>Come funziona</h2>
+    <ol>
+      <li>Aggiungi gli oggetti con <strong>Cosa</strong>, <strong>Dove sta</strong>, categoria, quantità e note.</li>
+      <li>Cerca per nome o filtra per categoria/posizione; regola le quantità con <strong>− / +</strong>.</li>
+      <li>Tutto resta <strong>solo su questo dispositivo</strong>: nessun server, nessun account. Per passare i dati a un altro dispositivo, esporta il backup JSON e importalo di là.</li>
+      <li>Installala come app: su Android, menu del browser → <em>Installa app</em>; su Windows, icona di installazione nella barra degli indirizzi di Chrome/Edge.</li>
+    </ol>
+  </section>
+
+  <footer>Cosa, dove in garage · indipendente · i dati restano sul tuo dispositivo</footer>
+</main>
+
+<dialog id="itemDialog">
+  <form method="dialog" id="itemForm">
+    <h2 id="dialogTitle">Aggiungi oggetto</h2>
+    <input type="hidden" id="fId">
+    <label>Cosa *<input id="fCosa" required placeholder="Es. Trapano a percussione"></label>
+    <label>Dove sta<input id="fDove" placeholder="Es. Scaffale A, cassetto 3"></label>
+    <label>Categoria<input id="fCategoria" placeholder="Es. Elettroutensili"></label>
+    <label>Quantità<input id="fQuantita" type="number" min="0" step="1" value="1"></label>
+    <label>Note<textarea id="fNote" rows="3" placeholder="Es. Punte nel cassetto sotto"></textarea></label>
+    <div class="dialog-actions">
+      <button class="button" type="button" id="cancelButton">Annulla</button>
+      <button class="button primary" type="submit">Salva</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

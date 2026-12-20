@@ -1,0 +1,37 @@
+GARAGE INVENTARIO — app indipendente (niente server Muse)
+==========================================================
+
+COSA CONTIENE
+- index.html, style.css, script.js : l'app
+- manifest.json, sw.js, icons/     : installazione come app + uso offline
+
+COME PUBBLICARLA (gratis, tua)
+1. Su GitHub, crea un nuovo repository (es. "cosa-dove-in-garage")
+   oppure usa quello esistente "garage-app".
+2. Carica TUTTI i file di questa cartella nella radice del repository
+   (compresa la cartella icons).
+3. Repository > Settings > Pages > Source: "Deploy from a branch",
+   branch "main", cartella "/ (root)". Salva.
+4. Dopo un minuto l'app è online su:
+   https://TUO-NOME.github.io/NOME-REPOSITORY/
+
+COME INSTALLARLA
+- Android (Chrome): apri l'indirizzo, menu ⋮ > "Installa app"
+  (oppure "Aggiungi a schermata Home").
+- Windows (Chrome/Edge): apri l'indirizzo, icona di installazione
+  nella barra degli indirizzi > "Installa".
+
+COME FUNZIONA
+- Aggiungi/modifica/elimina oggetti (Cosa, Dove sta, Categoria,
+  Quantità, Note), cerca e filtra, quantità con - / +.
+- Importa il tuo Excel attuale (.xlsx, primo foglio, colonna "Cosa"),
+  CSV o backup JSON. Esporta in Excel, CSV o JSON.
+- I dati stanno SOLO sul dispositivo (localStorage del browser):
+  PC e telefono hanno inventari separati, come scelto.
+  Per spostarli: esporta il backup JSON da uno e importalo nell'altro.
+- Funziona offline dopo la prima apertura (la libreria Excel viene
+  scaricata la prima volta e poi resta in cache).
+
+ATTENZIONE
+- Se cancelli i dati del browser/sito, l'inventario locale si perde:
+  ogni tanto esporta un backup JSON e conservalo dove vuoi tu.
